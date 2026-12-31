@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu bản thân</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --border: #334155;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: min(100% - 2rem, 960px);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 58ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .project-tag {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .status-note {
+      display: inline-block;
+      margin-left: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .status-note.show {
+      opacity: 1;
+    }
+
+    footer {
+      padding: 2.5rem 0 3rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 3rem;
+        gap: 1.5rem;
+      }
+
+      .avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        font-size: 2rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">Xin chào<span>.</span></a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#ky-nang">Kỹ năng</a>
+        <a href="#du-an">Dự án</a>
+        <a href="#lien-he">Liên hệ</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Đổi giao diện sáng hoặc tối">
+          Giao diện tối
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="avatar" aria-hidden="true">TN</div>
+      <div>
+        <span class="eyebrow">Sẵn sàng kết nối & học hỏi</span>
+        <h1>Mình là [Tên của bạn]</h1>
+        <p>
+          Mình là [nghề nghiệp / chuyên ngành của bạn], yêu thích việc xây dựng các sản phẩm gọn gàng,
+          dễ dùng và giải quyết những vấn đề thực tế hằng ngày.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#lien-he">Liên hệ với mình</a>
+          <a class="btn btn-secondary" href="#du-an">Xem dự án</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gioi-thieu">
+      <h2 class="section-title">Giới thiệu</h2>
+      <p class="section-subtitle">Đôi nét ngắn gọn về bản thân và sở thích của mình.</p>
+      <div class="card" style="margin-bottom: 1rem;">
+        <p>
+          Chào bạn! Mình sống tại [Thành phố của bạn]. Hiện tại mình đang tập trung vào
+          [lĩnh vực / mục tiêu hiện tại]. Ngoài thời gian làm việc và học tập, mình thích
+          [sở thích 1], [sở thích 2] và khám phá các công cụ mới giúp làm việc hiệu quả hơn.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="stat">
+          <strong>Địa điểm</strong>
+          <span>[Thành phố, Việt Nam]</span>
+        </div>
+        <div class="stat">
+          <strong>Định hướng</strong>
+          <span>[Lập trình / Thiết kế / ...]</span>
+        </div>
+        <div class="stat">
+          <strong>Sở thích</strong>
+          <span>[Đọc sách, âm nhạc, công nghệ]</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ky-nang">
+      <h2 class="section-title">Kỹ năng</h2>
+      <p class="section-subtitle">Những công cụ và công nghệ mình đang sử dụng.</p>
+      <div class="skills">
+        <span class="skill">HTML &amp; CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Node.js</span>
+        <span class="skill">Git &amp; GitHub</span>
+        <span class="skill">Tự động hóa cơ bản</span>
+        <span class="skill">Làm việc nhóm</span>
+      </div>
+    </section>
+
+    <section id="du-an">
+      <h2 class="section-title">Dự án nổi bật</h2>
+      <p class="section-subtitle">Một vài sản phẩm nhỏ mình đã thực hiện (bạn có thể thay bằng dự án của mình).</p>
+      <div class="grid-3">
+        <article class="project-card">
+          <span class="project-tag">Node.js • Tiện ích</span>
+          <h3>Script mở link tự động</h3>
+          <p>Đọc danh sách URL từ file văn bản và tự động mở lần lượt trên trình duyệt Windows.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">HTML • CSS • JS</span>
+          <h3>Trang giới thiệu cá nhân</h3>
+          <p>Thiết kế đơn giản, tương thích điện thoại và hỗ trợ chuyển đổi chế độ sáng / tối.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">Dự án cá nhân</span>
+          <h3>[Tên dự án tiếp theo]</h3>
+          <p>Mô tả ngắn gọn mục tiêu, công nghệ đã dùng và kết quả đạt được của dự án này.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lien-he">
+      <h2 class="section-title">Liên hệ</h2>
+      <p class="section-subtitle">Rất vui được trò chuyện và trao đổi cùng bạn.</p>
+      <div class="card contact-card">
+        <div>
+          <strong>Email:</strong>
+          <span id="emailText">ten.cua.ban@example.com</span>
+          <span id="copyStatus" class="status-note">Đã sao chép!</span>
+        </div>
+        <div class="contact-links">
+          <button id="copyEmail" class="btn btn-primary" type="button">Sao chép email</button>
+          <a class="btn btn-secondary" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> [Tên của bạn]. Xây dựng bằng HTML, CSS &amp; JavaScript thuần.
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "Giao diện sáng";
+      } else {
+        root.removeAttribute("data-theme");
+        themeToggle.textContent = "Giao diện tối";
+      }
+    }
+
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+
+    const copyBtn = document.getElementById("copyEmail");
+    const emailText = document.getElementById("emailText");
+    const copyStatus = document.getElementById("copyStatus");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailText.textContent.trim());
+        copyStatus.classList.add("show");
+        setTimeout(() => copyStatus.classList.remove("show"), 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(emailText);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
